@@ -1,0 +1,108 @@
+<div class="landing-page">
+  <header id="home">
+    <div class="logo">BeanGo</div>
+    <nav>
+      <a href="#home" [class.active]="activeSection === 'home'" (click)="scrollTo('home', $event)">Home</a>
+      <a href="#our-story" [class.active]="activeSection === 'our-story'" (click)="scrollTo('our-story', $event)">About Us</a>
+      <a href="#contact" [class.active]="activeSection === 'contact'" (click)="scrollTo('contact', $event)">Contact</a>
+    </nav>
+    <div class="header-right">
+      <span class="phone-number">56 505 332</span>
+      <button type="button" class="points-btn" (click)="cart.open()">{{ cart.points() }} Points</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        <span class="pure-text">PURE</span>
+        <span class="joy-text">JOY ON <br />THE GO!</span>
+      </h1>
+      <p class="description-text">Drinks, Bakeries, Ice Cream<br />Fresh, Fast & Flavorful!</p>
+
+      <div class="image-container">
+        <div class="image-item">
+          <img src="/assets/images/image-removebg-preview (16) 3 (1).png" alt="Iced drink" class="small-image image-1" />
+        </div>
+        <div class="image-item">
+          <img src="/assets/images/1.png" alt="Bakery" class="small-image image-2" />
+        </div>
+        <div class="image-item">
+          <img src="/assets/images/Biscuits (1).png" alt="Biscuits" class="small-image image-3" />
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a routerLink="/menu"><button type="button" class="order-btn">Order now</button></a>
+        <a routerLink="/signup"><button type="button" class="profile-btn">Create Profile</button></a>
+        <a routerLink="/login"><button type="button" class="order-btn">Login</button></a>
+      </div>
+    </div>
+    <div class="background-image"></div>
+    <div class="hero-image-container">
+      <img src="/assets/images/e3daf695cb51cc1f973cdc93b8fba46c-removebg-preview 3.png" alt="Main drink" class="main-drink" />
+      <img src="/assets/images/image 6.png" alt="Cola glass" class="cola-image" />
+      <img src="/assets/images/image 1.png" alt="Coffee beans" class="beans-image" />
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="item coffee-item">
+      <img class="coffee-image" src="/assets/images/drink1.png" alt="coffee" />
+      <p class="coffee-text">Coffee</p>
+    </div>
+    <div class="item iced-drinks-item">
+      <img class="iced-drinks-image" src="/assets/images/image 7.png" alt="Iced drinks" />
+      <p class="iced-drinks-text">Iced Drinks</p>
+    </div>
+    <div class="item ice-cream-item">
+      <img class="ice-cream-image" src="/assets/images/2.png" alt="Ice cream" />
+      <p class="ice-cream-text">Ice Cream</p>
+    </div>
+    <div class="item bakeries-item">
+      <img class="bakeries-image" src="/assets/images/pngegg (2) 2.png" alt="Bakeries" />
+      <p class="bakeries-text">Bakeries</p>
+    </div>
+  </section>
+
+  <section class="story" id="our-story">
+    <h2>OUR STORY</h2>
+    <p>
+      At BeanGo, we believe your coffee break should be fast, flavorful, and full of joy. That's why we've reimagined
+      the drive-thru experience — quick service, no compromise on quality.
+    </p>
+    <h3>When you roll through BeanGo, you'll find:</h3>
+    <ul class="story-points">
+      <li>Specialty <strong>coffee</strong> made from <strong>premium beans</strong></li>
+      <li><strong>Iced drinks</strong> to cool you down on the hottest days</li>
+      <li>Delicious baked goods like <strong>donuts</strong>, <strong>cookies</strong>, and <strong>cheese cakes</strong></li>
+      <li>Creamy <strong>ice cream</strong> served in cups, cones, or blended into dreamy creations</li>
+      <li>A <strong>friendly crew</strong> ready to serve you with a smile — fast!</li>
+    </ul>
+    <p>
+      We're passionate about creating moments of joy — one cup, one cone, and one cookie at a time. So next time you're
+      out and about, swing by BeanGo and let us brighten your day!
+    </p>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <h4>BeanGo</h4>
+        <p>Keeping your day smooth and flavorful!</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>535 Greenway Street, North</p>
+        <p>29 008 173</p>
+        <p>beango@example.com</p>
+      </div>
+      <div class="footer-hours">
+        <h4>Opening Hours</h4>
+        <p>Mon-Fri: 8AM - 10PM</p>
+        <p>Sat-Sun: 9AM - 12PM</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 BeanGo. All rights reserved.</p>
+  </footer>
+</div>

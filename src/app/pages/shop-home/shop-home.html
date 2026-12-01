@@ -1,0 +1,41 @@
+<div class="shop-home-page">
+  <div class="carousel">
+    <div class="list">
+      @for (slide of slides; track slide.title; let i = $index) {
+        <div
+          class="item"
+          [class.active]="activeIndex === i"
+          [style.background]="slide.background"
+          [style.--background]="slide.background"
+        >
+          <div class="content">{{ slide.title }}</div>
+          <div class="subtitle" [innerHTML]="slide.subtitle"></div>
+          <div class="circle-bg">
+            <img [src]="slide.image" class="fruit" [alt]="slide.title" />
+          </div>
+          <a [routerLink]="slide.link" class="cta-button">{{ slide.cta }}</a>
+        </div>
+      }
+    </div>
+
+    <div class="category-list">
+      @for (category of categories; track category.label; let i = $index) {
+        <button
+          type="button"
+          class="category-item"
+          [class.active]="activeIndex === i"
+          [style.background]="activeIndex === i ? colors[i] : 'white'"
+          (click)="goTo(i)"
+        >
+          <img [src]="category.image" [alt]="category.label" />
+          <span [style.color]="activeIndex === i ? 'white' : colors[i]">{{ category.label }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="arrow">
+      <button type="button" id="prev" (click)="prev()" aria-label="Previous category"></button>
+      <button type="button" id="next" (click)="next()" aria-label="Next category"></button>
+    </div>
+  </div>
+</div>

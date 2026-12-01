@@ -1,0 +1,51 @@
+<div class="admin-page">
+  <header>
+    <div class="logo">
+      <img src="/assets/auth/BeanGo2.png" alt="BeanGo Logo" />
+    </div>
+    <div class="header-buttons">
+      <button type="button" class="create-order">+ Create order</button>
+      <button type="button" id="logoutButton" class="logout" (click)="logout()">Log out</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>ORDER</th>
+          <th>NUMBER</th>
+          <th>STATUS</th>
+          <th>ITEM</th>
+          <th>ORDER NAME</th>
+          <th>DESCRIPTION</th>
+          <th>ON SITE/DELIVERY</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.number) {
+          <tr>
+            <td>{{ order.product }}</td>
+            <td>{{ order.number }}</td>
+            <td>
+              <select
+                class="status-select"
+                [style.backgroundColor]="statusColor(order.status)"
+                [value]="order.status"
+                (change)="updateStatus(order.number, $any($event.target).value)"
+              >
+                @for (status of statuses; track status.value) {
+                  <option [value]="status.value">{{ status.text }}</option>
+                }
+              </select>
+            </td>
+            <td>{{ order.items }}</td>
+            <td>{{ order.customer }}</td>
+            <td>{{ order.description }}</td>
+            <td>{{ order.fulfillment }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

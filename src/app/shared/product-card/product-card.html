@@ -1,0 +1,56 @@
+@if (variant() === 'drinks') {
+  <article class="drinks-product-card" [class.active]="selected()" (click)="selected.set(true)">
+    <img class="product-image" [src]="product().image" [alt]="product().name" />
+    <h3 class="drinks-product-name">{{ product().name }}</h3>
+    <p class="drinks-product-description">{{ product().description }}</p>
+    <div class="size-selector">
+      <button type="button" class="size-option" [class.active]="size() === 'small'" (click)="toggleSize('small'); $event.stopPropagation()">
+        <div class="size-circle" [class.selected]="size() === 'small'" data-size="small">
+          <img src="/assets/images/small.png" alt="Small" class="size-icon small-icon" />
+        </div>
+        <span class="size-label">Small</span>
+      </button>
+      <button type="button" class="size-option" [class.active]="size() === 'medium'" (click)="toggleSize('medium'); $event.stopPropagation()">
+        <div class="size-circle" [class.selected]="size() === 'medium'" data-size="medium">
+          <img src="/assets/images/medium.png" alt="Medium" class="size-icon medium-icon" />
+        </div>
+        <span class="size-label">Medium</span>
+      </button>
+      <button type="button" class="size-option" [class.active]="size() === 'large'" (click)="toggleSize('large'); $event.stopPropagation()">
+        <div class="size-circle" [class.selected]="size() === 'large'" data-size="large">
+          <img src="/assets/images/Large2.png" alt="Large" class="size-icon large-icon" />
+        </div>
+        <span class="size-label">Large</span>
+      </button>
+    </div>
+    <div class="price-compose-container">
+      <div class="price">{{ formattedPrice() }}</div>
+      <span class="currency">dt</span>
+      <button type="button" class="compose-now" (click)="addToCart(); $event.stopPropagation()">Compose Now</button>
+    </div>
+  </article>
+} @else {
+  <article
+    class="product-card"
+    [class.ice-cream-product-card]="variant() === 'ice-cream'"
+    [class.active]="selected()"
+    (click)="selected.set(true)"
+  >
+    <img class="product-image" [src]="product().image" [alt]="product().name" />
+    <h3 class="product-name" [class.ice-cream-product-name]="variant() === 'ice-cream'">{{ product().name }}</h3>
+    <p class="product-description" [class.ice-cream-product-description]="variant() === 'ice-cream'">
+      {{ product().description }}
+    </p>
+    <div class="price-compose-container">
+      <div class="price" [class.ice-cream-price]="variant() === 'ice-cream'">{{ formattedPrice() }}dt</div>
+      <button
+        type="button"
+        class="compose-now"
+        [class.ice-cream-compose-now]="variant() === 'ice-cream'"
+        (click)="addToCart(); $event.stopPropagation()"
+      >
+        Compose Now
+      </button>
+    </div>
+  </article>
+}

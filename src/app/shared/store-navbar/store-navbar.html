@@ -1,0 +1,19 @@
+@if (!embed()) {
+  <nav class="navbar">
+    <a class="logo" routerLink="/">
+      <img src="/assets/images/logo.png" alt="BeanGo" />
+    </a>
+    <div class="nav-links">
+      <a routerLink="/bakeries" routerLinkActive="active">Bakeries</a>
+      <a routerLink="/drinks" routerLinkActive="active">Drinks</a>
+      <a routerLink="/ice-cream" routerLinkActive="active">Ice Cream</a>
+      <a routerLink="/box" routerLinkActive="active" class="box-link">Box</a>
+    </div>
+    <div class="points">
+      <button type="button" class="cart-icon" (click)="cart.open()" aria-label="Open cart">
+        <img src="/assets/images/cart-icon.png" alt="Cart" />
+      </button>
+      <span>{{ cart.points() }} POINT</span>
+    </div>
+  </nav>
+}
