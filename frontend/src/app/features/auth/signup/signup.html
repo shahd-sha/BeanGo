@@ -1,0 +1,43 @@
+<div class="auth-page">
+  <div class="main-container">
+    <div class="left-content">
+      <h1 class="logo"><img src="/assets/auth/BeanGo.png" alt="BeanGo Logo" /></h1>
+      <p class="welcome-text">
+        Welcome to <span>BeanGo</span>! <br />
+        where we make things easy for you
+      </p>
+      <img src="/assets/auth/boxx.PNG" class="sweetbox" alt="Sweet Box" />
+    </div>
+
+    <div class="form-container">
+      <h2>Create Account</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <input type="text" formControlName="fullName" placeholder="Full Name" />
+        <input type="email" formControlName="email" placeholder="Email Address" />
+        <input type="tel" formControlName="phoneNumber" placeholder="Phone Number" />
+        @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.errors?.['tunisianPhone']) {
+          <p class="login-text">Use a Tunisian mobile number, for example 22123456.</p>
+        }
+        <div class="password-container">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Password"
+          />
+          <button type="button" class="toggle-password" [class.active]="showPassword" (click)="showPassword = !showPassword">
+            Show
+          </button>
+        </div>
+        @if (error) {
+          <p class="login-text">{{ error }}</p>
+        }
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Creating account...' : 'Sign Up' }}
+        </button>
+      </form>
+      <p class="login-text">
+        Already have an account? <a routerLink="/login">Login</a>
+      </p>
+    </div>
+  </div>
+</div>

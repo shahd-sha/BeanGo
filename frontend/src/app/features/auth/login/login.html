@@ -1,0 +1,41 @@
+<div class="auth-page">
+  <div class="main-container">
+    <div class="left-content">
+      <h1 class="logo"><img src="/assets/auth/BeanGo.png" alt="BeanGo Logo" /></h1>
+      <p class="welcome-text">
+        Welcome back to <span>BeanGo</span>! <br />
+        Please log in to continue.
+      </p>
+      <img src="/assets/auth/boxx.PNG" class="sweetbox" alt="Sweet Box" />
+    </div>
+
+    <div class="form-container">
+      <h2>Login</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <input type="email" formControlName="email" placeholder="Email Address" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <p class="login-text">Enter a valid email address.</p>
+        }
+        <div class="password-container">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Password"
+          />
+          <button type="button" class="toggle-password" [class.active]="showPassword" (click)="showPassword = !showPassword">
+            Show
+          </button>
+        </div>
+        @if (error) {
+          <p class="login-text">{{ error }}</p>
+        }
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Logging in...' : 'Login' }}
+        </button>
+      </form>
+      <p class="login-text">
+        Don't have an account? <a routerLink="/signup">Sign Up</a>
+      </p>
+    </div>
+  </div>
+</div>

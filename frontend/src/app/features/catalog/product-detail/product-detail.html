@@ -1,0 +1,33 @@
+<div class="catalog-page">
+  <app-store-navbar />
+
+  @if (missing()) {
+    <div class="title-container">
+      <h1 class="page-title">This drink is no longer on the menu.</h1>
+      <a routerLink="/menu">Back to the menu</a>
+    </div>
+  } @else if (product(); as item) {
+    <article class="product-detail">
+      <img [src]="item.image" [alt]="item.name" />
+      <div>
+        <p class="product-detail-kicker">{{ item.category }}</p>
+        <h1>{{ item.name }}</h1>
+        <p>{{ item.description }}</p>
+        @if (!item.category || item.category === 'coffee' || item.category === 'freshy' || item.category === 'smoothie') {
+          <div class="size-selector">
+            @for (choice of ['small', 'medium', 'large']; track choice) {
+              <button type="button" class="size-option" [class.active]="size() === choice" (click)="setSize(choice)">
+                {{ choice }}
+              </button>
+            }
+          </div>
+        }
+        <p class="product-detail-price">{{ price() | tnd }} dt</p>
+        <button type="button" class="compose-now" (click)="addToCart()">Compose Now</button>
+        <p><a routerLink="/menu">Back to the menu</a></p>
+      </div>
+    </article>
+  } @else {
+    <p class="page-title">Loading...</p>
+  }
+</div>

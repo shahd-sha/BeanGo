@@ -1,0 +1,48 @@
+<div class="overlay" [class.show]="cart.isOpen()" (click)="cart.close()"></div>
+
+<aside class="cart-popup" [class.open]="cart.isOpen()" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h3>Shopping Cart</h3>
+    <button type="button" class="close-btn" (click)="cart.close()" aria-label="Close cart">&times;</button>
+  </div>
+
+  <div class="cart-items">
+    @for (item of cart.items(); track item.id) {
+      <div class="cart-item">
+        <div class="image-wrapper">
+          <img [src]="item.image" [alt]="item.name" />
+        </div>
+        <div class="item-info">
+          <p>{{ item.name }} @if (item.size) { <small>({{ item.size }})</small> }</p>
+          <p class="price">{{ item.price * item.quantity | tnd }}dt</p>
+          <div class="quantity-control">
+            <button type="button" (click)="cart.updateQuantity(item.id, -1)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="cart.updateQuantity(item.id, 1)">+</button>
+          </div>
+        </div>
+        <button type="button" class="remove-btn" (click)="cart.remove(item.id)">&times;</button>
+      </div>
+    }
+  </div>
+
+  @if (!cart.items().length) {
+    <p class="empty-message">Your cart is empty ☕</p>
+  }
+
+  <div class="order-instruction">
+    <label for="instructions">Order Instruction:</label>
+    <textarea
+      id="instructions"
+      [ngModel]="cart.instructions()"
+      (ngModelChange)="cart.instructions.set($event)"
+      placeholder="Write your special request here..."
+    ></textarea>
+  </div>
+
+  <div class="cart-total">
+    <p>Total: <strong>{{ cart.total() }}dt</strong></p>
+    <button type="button" class="order-btn" (click)="placeOrder()">Order Now</button>
+    <a class="back-menu" routerLink="/menu" (click)="cart.close()">Back to Menu</a>
+  </div>
+</aside>

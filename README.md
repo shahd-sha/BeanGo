@@ -1,59 +1,67 @@
-# ProjetAngular
+# BeanGo — boutique en ligne
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.26.
+Sujet : e-commerce simplifié pour le café BeanGo (catalogue, panier, comptes, commandes cuisine).
 
-## Development server
+L’application Angular consomme une API REST NestJS. Les données (produits, catégories, utilisateurs, commandes) sont dans PostgreSQL. Le catalogue qui était dans Firebase est chargé au premier démarrage par le service de seed.
 
-To start a local development server, run:
+## Prérequis
 
-```bash
-ng serve
-```
+- Docker Desktop
+- Un compte GitHub, une fois le dépôt publié sous `nom-prenom-projet-angular`
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lancement
 
 ```bash
-ng generate component component-name
+docker compose up --build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Les variables ont des valeurs de démonstration. Pour les changer, copier `.env.example` vers `.env` puis relancer la même commande. Aucun secret réel ne doit être commité.
+
+## Accès
+
+| Service | URL |
+| --- | --- |
+| Application | http://localhost:4200 |
+| Swagger UI | http://localhost:5000/swagger |
+| API | http://localhost:5000 |
+
+Compte administrateur créé au démarrage : `beango@gmail.com` / `beango` (à changer dans `.env` avant une mise en ligne).
+
+## Capture Swagger
+
+La capture de http://localhost:5000/swagger est à déposer dans `docs/swagger-ui.png`, puis à afficher ici :
+
+![Swagger UI BeanGo](docs/swagger-ui.png)
+
+## Structure
+
+```
+├── README.md
+├── docker-compose.yml
+├── .env.example
+├── frontend/        Angular 21, Dockerfile multi-étapes (Node puis Nginx)
+├── backend/         API NestJS, Dockerfile
+├── docs/            notes d’architecture et ancien prototype Firebase
+├── rapport/
+└── presentation/
+```
+
+## Principes Angular couverts
+
+- Composants réutilisables : `ProductCard` reçoit le produit avec `input()` et émet l’ajout au panier avec `output()`.
+- Contrôle de flux `@if` / `@for`, pipe `tnd`.
+- Services injectés pour le catalogue, l’authentification, le panier (Signals) et les commandes.
+- Routes, paramètre `product/:id`, guard admin.
+- Formulaires réactifs et validateur `tunisianPhoneValidator`.
+- `HttpClient` pour le CRUD (produits, catégories, commandes, comptes).
+- Intercepteur : jeton Bearer et déconnexion sur 401.
+- Tests : `ProductService` et `ProductCard` (`npm test` dans `frontend/`).
+
+## Développement local sans Docker
+
+PostgreSQL doit écouter sur `localhost:5432` avec l’utilisateur `beango` / base `beango`.
 
 ```bash
-ng generate --help
+cd backend && npm install && npm start
+cd frontend && npm install && npm start
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
