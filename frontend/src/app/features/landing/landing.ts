@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, ViewEncapsulation, inject } from '@angular/core';
+import { AfterViewInit, Component, HostListener, ViewEncapsulation, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartService } from '@core';
 
@@ -9,32 +9,56 @@ import { CartService } from '@core';
   styleUrl: './landing.css',
   encapsulation: ViewEncapsulation.None,
 })
-export class LandingPage implements AfterViewInit, OnDestroy {
+export class LandingPage implements AfterViewInit {
   readonly cart = inject(CartService);
   protected activeSection = 'home';
-  private observer?: IntersectionObserver;
+  /** true once the pink hero has scrolled out from under the header */
+  protected headerDark = false;
+
+  private readonly sections = ['home', 'our-story', 'contact'];
 
   ngAfterViewInit(): void {
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            this.activeSection = entry.target.getAttribute('id') || 'home';
-          }
-        }
-      },
-      { threshold: 0.4 },
-    );
-
-    document.querySelectorAll('.landing-page [id]').forEach((section) => this.observer?.observe(section));
-  }
-
-  ngOnDestroy(): void {
-    this.observer?.disconnect();
+    this.onScroll();
   }
 
   scrollTo(id: string, event: Event): void {
     event.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(id);
+    if (!el) {
+      return;
+    }
+    // Home goes to the very top; other sections stop just under the sticky header
+    const headerH = this.headerHeight();
+    const top = id === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY - headerH;
+    window.scrollTo({ top, behavior: 'smooth' });
+    this.activeSection = id;
+  }
+
+  @HostListener('window:scroll')
+  @HostListener('window:resize')
+  onScroll(): void {
+    const headerH = this.headerHeight();
+    const hero = document.getElementById('home');
+
+    this.headerDark = hero ? hero.getBoundingClientRect().bottom <= headerH : false;
+
+    // highlight the section currently under the header
+    const probe = headerH + 40;
+    let current = 'home';
+    for (const id of this.sections) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= probe) {
+        current = id;
+      }
+    }
+    // at the very bottom the footer (contact) is always active
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = 'contact';
+    }
+    this.activeSection = current;
+  }
+
+  private headerHeight(): number {
+    return (document.querySelector('.landing-page header') as HTMLElement | null)?.offsetHeight ?? 0;
   }
 }
