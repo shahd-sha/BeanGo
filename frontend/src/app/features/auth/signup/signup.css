@@ -114,23 +114,30 @@ form button:hover {
 
 .password-container {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .password-container input {
-  padding-right: 40px; /* Add padding to the right for the icon */
+  flex: 1;
+  padding-right: 70px; /* Add more padding to the right for the button */
   width: 100%; /* Ensure the password input takes the full width */
 }
 
 .toggle-password {
   position: absolute;
   right: 10px; /* Position it 10px from the right */
-  top: 40%; /* Center it vertically */
+  top: 50%; /* Center it vertically */
   transform: translateY(-50%); /* Adjust for vertical centering */
   cursor: pointer; /* Change cursor to pointer on hover */
-  pointer-events: auto; /* Ensure the icon is clickable */
-  color: #777; /* Change color as needed */
-  width: 24px; /* Set width for the icon */
-  height: 24px; /* Set height for the icon */
+  background: transparent;
+  border: none;
+  color: #b7375b;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.5rem;
+  font-weight: 500;
+  pointer-events: auto; /* Ensure the button is clickable */
+  z-index: 10; /* Ensure button is above input */
 }
 
 

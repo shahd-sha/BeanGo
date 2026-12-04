@@ -21,9 +21,16 @@
             [type]="showPassword ? 'text' : 'password'"
             formControlName="password"
             placeholder="Password"
+            autocomplete="current-password"
           />
-          <button type="button" class="toggle-password" [class.active]="showPassword" (click)="showPassword = !showPassword">
-            Show
+          <button 
+            type="button" 
+            class="toggle-password" 
+            [class.active]="showPassword" 
+            (click)="togglePassword()"
+            tabindex="-1"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
         @if (error) {

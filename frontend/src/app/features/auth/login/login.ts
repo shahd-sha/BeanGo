@@ -25,6 +25,10 @@ export class LoginPage {
     return this.auth.error();
   }
 
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
   async submit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

@@ -1,0 +1,23 @@
+### Test Sign Up Endpoint
+POST http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "test@example.com",
+  "phoneNumber": "22123456",
+  "password": "password123"
+}
+
+### Test Login Endpoint
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Test Get Current User (replace {{token}} with actual token from login/signup response)
+GET http://localhost:5000/auth/me
+Authorization: Bearer {{token}}

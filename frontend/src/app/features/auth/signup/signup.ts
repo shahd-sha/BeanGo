@@ -30,6 +30,10 @@ export class SignupPage {
     return this.auth.error();
   }
 
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
   async submit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -39,10 +43,14 @@ export class SignupPage {
     this.submitting.set(true);
     try {
       const { fullName, email, phoneNumber, password } = this.form.getRawValue();
+      // Register the user - this will save the account to database and store the JWT token
       await this.auth.signup(fullName.trim(), email.trim(), phoneNumber.trim(), password);
+      
+      // Navigate to menu page after successful registration
       await this.router.navigateByUrl('/menu');
-    } catch {
-      /* message is stored on AuthService */
+    } catch (error) {
+      // Error message is stored on AuthService and displayed in the template
+      console.error('Signup failed:', error);
     } finally {
       this.submitting.set(false);
     }

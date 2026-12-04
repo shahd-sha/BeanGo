@@ -13,8 +13,25 @@
       <h2>Create Account</h2>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <input type="text" formControlName="fullName" placeholder="Full Name" />
+        @if (form.controls.fullName.touched && form.controls.fullName.errors?.['required']) {
+          <p class="login-text">Full name is required.</p>
+        }
+        @if (form.controls.fullName.touched && form.controls.fullName.errors?.['minlength']) {
+          <p class="login-text">Full name must be at least 2 characters.</p>
+        }
+        
         <input type="email" formControlName="email" placeholder="Email Address" />
-        <input type="tel" formControlName="phoneNumber" placeholder="Phone Number" />
+        @if (form.controls.email.touched && form.controls.email.errors?.['required']) {
+          <p class="login-text">Email is required.</p>
+        }
+        @if (form.controls.email.touched && form.controls.email.errors?.['email']) {
+          <p class="login-text">Please enter a valid email address.</p>
+        }
+        
+        <input type="tel" formControlName="phoneNumber" placeholder="Phone Number (e.g., 22123456)" />
+        @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.errors?.['required']) {
+          <p class="login-text">Phone number is required.</p>
+        }
         @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.errors?.['tunisianPhone']) {
           <p class="login-text">Use a Tunisian mobile number, for example 22123456.</p>
         }
@@ -22,12 +39,25 @@
           <input
             [type]="showPassword ? 'text' : 'password'"
             formControlName="password"
-            placeholder="Password"
+            placeholder="Password (minimum 6 characters)"
+            autocomplete="new-password"
           />
-          <button type="button" class="toggle-password" [class.active]="showPassword" (click)="showPassword = !showPassword">
-            Show
+          <button 
+            type="button" 
+            class="toggle-password" 
+            [class.active]="showPassword" 
+            (click)="togglePassword()"
+            tabindex="-1"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
+        @if (form.controls.password.touched && form.controls.password.errors?.['required']) {
+          <p class="login-text">Password is required.</p>
+        }
+        @if (form.controls.password.touched && form.controls.password.errors?.['minlength']) {
+          <p class="login-text">Password must be at least 6 characters long.</p>
+        }
         @if (error) {
           <p class="login-text">{{ error }}</p>
         }
