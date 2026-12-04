@@ -54,4 +54,8 @@ export class AdminOrdersPage implements OnInit {
     this.auth.logout();
     void this.router.navigateByUrl('/');
   }
+
+  goToProducts(): void {
+    void this.router.navigateByUrl('/admin/products');
+  }
 }

@@ -40,8 +40,9 @@ export class LoginPage {
       const { email, password } = this.form.getRawValue();
       const role = await this.auth.login(email.trim(), password);
       await this.router.navigateByUrl(role === 'admin' ? '/admin/orders' : '/menu');
-    } catch {
-      /* message is stored on AuthService */
+    } catch (error) {
+      // Error message is stored on AuthService and displayed in the template
+      console.error('Login failed:', error);
     } finally {
       this.submitting.set(false);
     }

@@ -6,16 +6,20 @@
         Welcome back to <span>BeanGo</span>! <br />
         Please log in to continue.
       </p>
-      <img src="/assets/auth/boxx.PNG" class="sweetbox" alt="Sweet Box" />
+      <img src="/assets/auth/box1.png" class="sweetbox" alt="Sweet Box" />
     </div>
 
     <div class="form-container">
       <h2>Login</h2>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <input type="email" formControlName="email" placeholder="Email Address" />
-        @if (form.controls.email.touched && form.controls.email.invalid) {
-          <p class="login-text">Enter a valid email address.</p>
+        @if (form.controls.email.touched && form.controls.email.errors?.['required']) {
+          <p class="login-text">Email is required.</p>
         }
+        @if (form.controls.email.touched && form.controls.email.errors?.['email']) {
+          <p class="login-text">Please enter a valid email address.</p>
+        }
+        
         <div class="password-container">
           <input
             [type]="showPassword ? 'text' : 'password'"
@@ -33,9 +37,17 @@
             {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
-        @if (error) {
-          <p class="login-text">{{ error }}</p>
+        @if (form.controls.password.touched && form.controls.password.errors?.['required']) {
+          <p class="login-text">Password is required.</p>
         }
+        @if (form.controls.password.touched && form.controls.password.errors?.['minlength']) {
+          <p class="login-text">Password must be at least 6 characters long.</p>
+        }
+        
+        @if (error) {
+          <p class="login-text error-message">{{ error }}</p>
+        }
+        
         <button type="submit" [disabled]="submitting()">
           {{ submitting() ? 'Logging in...' : 'Login' }}
         </button>

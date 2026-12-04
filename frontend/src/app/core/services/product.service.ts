@@ -75,4 +75,10 @@ export class ProductService {
   getById(id: string): Promise<Product> {
     return firstValueFrom(this.http.get<Product>(`${environment.apiUrl}/products/${id}`));
   }
+
+  createProduct(product: Omit<Product, 'id'>): Promise<Product> {
+    return firstValueFrom(
+      this.http.post<Product>(`${environment.apiUrl}/products`, product),
+    );
+  }
 }

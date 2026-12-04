@@ -56,5 +56,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/admin/orders/admin-orders').then((m) => m.AdminOrdersPage),
   },
+  {
+    path: 'admin/products',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./features/admin/products/admin-products').then((m) => m.AdminProductsPage),
+  },
   { path: '**', redirectTo: '' },
 ];

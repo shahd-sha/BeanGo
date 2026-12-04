@@ -51,6 +51,14 @@ header button:hover {
     background-color: #1e40af;
 }
 
+.create-product {
+    background-color: #81A9C3;
+}
+
+.create-product:hover {
+    background-color: #1e40af;
+}
+
 /* Container */
 .container {
     max-width: 1200px;

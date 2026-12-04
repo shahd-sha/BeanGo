@@ -6,7 +6,7 @@
         Welcome to <span>BeanGo</span>! <br />
         where we make things easy for you
       </p>
-      <img src="/assets/auth/boxx.PNG" class="sweetbox" alt="Sweet Box" />
+      <img src="/assets/auth/box1.png" class="sweetbox" alt="Sweet Box" />
     </div>
 
     <div class="form-container">
@@ -59,7 +59,7 @@
           <p class="login-text">Password must be at least 6 characters long.</p>
         }
         @if (error) {
-          <p class="login-text">{{ error }}</p>
+          <p class="login-text error-message">{{ error }}</p>
         }
         <button type="submit" [disabled]="submitting()">
           {{ submitting() ? 'Creating account...' : 'Sign Up' }}
