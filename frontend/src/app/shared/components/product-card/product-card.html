@@ -2,32 +2,33 @@
   class="product-card"
   [class.drinks-product-card]="variant() === 'drinks'"
   [class.ice-cream-product-card]="variant() === 'ice-cream'"
-  [class.active]="selected()"
-  (click)="selected.set(true)"
 >
   <img class="product-image" [src]="product().image" [alt]="product().name" />
-  <div class="card-heading">
-    <h3 class="product-name">
-      <a [routerLink]="['/product', product().id]" (click)="$event.stopPropagation()">{{ product().name }}</a>
-    </h3>
-    <p class="card-price">{{ price() | tnd }}<span>dt</span></p>
-  </div>
+
+  <h3 class="product-name">
+    <a [routerLink]="['/product', product().id]" (click)="$event.stopPropagation()">{{ product().name }}</a>
+  </h3>
+
   <p class="product-description">{{ product().description }}</p>
+
   @if (variant() === 'drinks') {
     <div class="size-selector">
-      <button type="button" class="size-option" [class.active]="size() === 'small'" (click)="toggleSize('small'); $event.stopPropagation()">
-        <span class="size-circle"><img src="/assets/images/small.png" alt="" class="size-icon" /></span>
-        <span class="size-label">Small</span>
-      </button>
-      <button type="button" class="size-option" [class.active]="size() === 'medium'" (click)="toggleSize('medium'); $event.stopPropagation()">
-        <span class="size-circle"><img src="/assets/images/medium.png" alt="" class="size-icon" /></span>
-        <span class="size-label">Medium</span>
-      </button>
-      <button type="button" class="size-option" [class.active]="size() === 'large'" (click)="toggleSize('large'); $event.stopPropagation()">
-        <span class="size-circle"><img src="/assets/images/large.png" alt="" class="size-icon" /></span>
-        <span class="size-label">Large</span>
-      </button>
+      @for (s of sizes; track s.key) {
+        <button
+          type="button"
+          class="size-option"
+          [class.active]="size() === s.key"
+          (click)="toggleSize(s.key); $event.stopPropagation()"
+        >
+          <span class="size-circle"><img [src]="s.icon" alt="" class="size-icon" /></span>
+          <span class="size-label">{{ s.label }}</span>
+        </button>
+      }
     </div>
   }
-  <button type="button" class="compose-now" (click)="addToCart(); $event.stopPropagation()">Compose Now</button>
+
+  <div class="card-footer">
+    <p class="card-price">{{ price() | tnd }}<span>dt</span></p>
+    <button type="button" class="compose-now" (click)="addToCart(); $event.stopPropagation()">Compose Now</button>
+  </div>
 </article>

@@ -18,7 +18,8 @@
 .catalog-page {
     background-color: var(--background-color);
     min-height: 100vh;
-    max-width: 1500px;
+    width: 100%;
+    max-width: 100%;
     margin: 0 auto;
     overflow-x: hidden;
     position: relative;
@@ -1127,5 +1128,535 @@ body.embed-mode {
 body.embed-mode .drinks-product-container {
     margin-top: 0;
     padding-top: 0;
+}
+
+/* Responsive Styles ****************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************/
+
+/* Large screens (desktops, 1200px and up) */
+@media (max-width: 1400px) {
+    .page-title {
+        font-size: 1.8rem;
+        margin-top: -3rem;
+        max-width: 600px;
+    }
+
+    .title-container {
+        margin-left: 50rem;
+    }
+}
+
+/* Medium screens (tablets landscape, 992px to 1199px) */
+@media (max-width: 1200px) {
+    .navbar {
+        padding: 0.5rem 1.5rem;
+    }
+
+    .nav-links {
+        gap: 3rem;
+    }
+
+    .nav-links a {
+        font-size: 1.1rem;
+        padding: 0.8rem;
+        margin: 0 0.5rem;
+    }
+
+    .page-title {
+        font-size: 1.6rem;
+        margin-top: -3rem;
+        max-width: 500px;
+    }
+
+    .title-container {
+        margin-left: 35rem;
+        padding-right: 1rem;
+    }
+
+    .product-container,
+    .ice-cream-product-container,
+    .drinks-product-container {
+        margin-left: 20px;
+        padding: 6rem 1.5rem 1rem 1.5rem;
+        gap: 20px;
+    }
+
+    .product-card {
+        width: 280px;
+        max-width: 280px;
+    }
+
+    .nav-arrow.right {
+        right: 4rem;
+    }
+}
+
+/* Tablets (768px to 991px) */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 0.5rem 1rem;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+        padding: 0.6rem;
+        margin: 0 0.3rem;
+    }
+
+    .points {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .category-selector {
+        padding: 0 1rem;
+        gap: 10px;
+    }
+
+    .category-button {
+        font-size: 1rem;
+        width: 100px;
+        padding: 0.6rem 1.2rem;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+        margin-top: -2.5rem;
+        max-width: 400px;
+    }
+
+    .ice-cream-page-title {
+        font-size: 1.3rem;
+    }
+
+    .title-container {
+        margin-left: 20rem;
+        padding-left: 1.5rem;
+    }
+
+    .product-container,
+    .ice-cream-product-container,
+    .drinks-product-container {
+        margin-left: 10px;
+        padding: 5rem 1rem 1rem 1rem;
+        gap: 15px;
+    }
+
+    .product-card {
+        width: 260px;
+        max-width: 260px;
+        height: 370px;
+    }
+
+    .product-card.composing,
+    .product-card.in-cart {
+        height: 500px;
+    }
+
+    .product-name {
+        font-size: 22px;
+        margin-bottom: 2rem;
+    }
+
+    .product-description {
+        font-size: 18px;
+    }
+
+    .nav-arrow.right {
+        right: 2rem;
+    }
+}
+
+/* Mobile landscape and small tablets (576px to 767px) */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.5rem 0.8rem;
+    }
+
+    .nav-links {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+        margin: 0 0.2rem;
+    }
+
+    .points {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .category-selector {
+        padding: 0 0.5rem;
+        gap: 8px;
+        height: 70px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+    }
+
+    .category-button {
+        font-size: 0.9rem;
+        width: 90px;
+        height: 45px;
+        padding: 0.5rem 1rem;
+    }
+
+    .category-button.active {
+        height: 65px;
+    }
+
+    .page-title {
+        font-size: 1.2rem;
+        margin-top: -2rem;
+        max-width: 300px;
+        padding-left: 0.5rem;
+    }
+
+    .ice-cream-page-title {
+        font-size: 1.1rem;
+    }
+
+    .title-container {
+        margin-left: 5rem;
+        padding-left: 1rem;
+        padding-right: 0.5rem;
+        max-width: 90%;
+    }
+
+    .product-container,
+    .ice-cream-product-container,
+    .drinks-product-container {
+        margin-left: 5px;
+        padding: 4rem 0.8rem 1rem 0.8rem;
+        gap: 12px;
+    }
+
+    .product-card {
+        width: 240px;
+        max-width: 240px;
+        height: 350px;
+        padding: 1rem;
+    }
+
+    .product-card:hover {
+        transform: scale(1.08);
+    }
+
+    .product-card.composing,
+    .product-card.in-cart {
+        height: 480px;
+    }
+
+    .product-image {
+        height: 170px;
+        margin-top: -4.5rem;
+    }
+
+    .product-name {
+        font-size: 20px;
+        margin-bottom: 1.5rem;
+    }
+
+    .product-description {
+        font-size: 16px;
+        margin-bottom: 1.5rem;
+    }
+
+    .price {
+        font-size: 1.8rem;
+    }
+
+    .compose-now {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        height: 40px;
+        margin-left: 10px;
+    }
+
+    .nav-arrow {
+        width: 60px;
+        height: 40px;
+    }
+
+    .nav-arrow.left {
+        left: -1rem;
+    }
+
+    .nav-arrow.right {
+        right: 1rem;
+    }
+
+    .size-circle {
+        width: 50px;
+        height: 50px;
+    }
+
+    .size-icon {
+        height: 20px;
+    }
+}
+
+/* Mobile portrait (up to 575px) */
+@media (max-width: 576px) {
+    .navbar {
+        padding: 0.5rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .logo {
+        height: 25px;
+    }
+
+    .nav-links {
+        gap: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.5rem;
+        margin: 0;
+    }
+
+    .points {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .cart-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .category-selector {
+        padding: 0 0.3rem;
+        gap: 6px;
+        height: 65px;
+        margin-left: 0;
+    }
+
+    .category-button {
+        font-size: 0.8rem;
+        width: 80px;
+        height: 40px;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .category-button.active {
+        height: 60px;
+    }
+
+    .page-title {
+        font-size: 1rem;
+        margin-top: -1.5rem;
+        max-width: 90%;
+        line-height: 1.2;
+    }
+
+    .ice-cream-page-title {
+        font-size: 0.95rem;
+    }
+
+    .title-container {
+        margin-left: 2rem;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        max-width: 95%;
+    }
+
+    .product-container,
+    .ice-cream-product-container,
+    .drinks-product-container {
+        margin-left: 0;
+        padding: 3rem 0.5rem 1rem 0.5rem;
+        gap: 10px;
+    }
+
+    .product-card {
+        width: 220px;
+        max-width: 220px;
+        height: 330px;
+        padding: 0.8rem;
+        margin: 0.3rem;
+    }
+
+    .product-card:hover {
+        transform: scale(1.05);
+    }
+
+    .product-card.composing,
+    .product-card.in-cart {
+        height: 450px;
+    }
+
+    .product-image {
+        height: 150px;
+        margin-top: -4rem;
+    }
+
+    .product-name {
+        font-size: 18px;
+        margin-bottom: 1.2rem;
+    }
+
+    .product-description {
+        font-size: 14px;
+        margin-bottom: 1.2rem;
+    }
+
+    .price,
+    .currency {
+        font-size: 1.5rem;
+    }
+
+    .compose-now {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        height: 36px;
+        margin-left: 8px;
+    }
+
+    .ice-cream-price,
+    .ice-cream-compose-now {
+        margin-top: 30px;
+    }
+
+    .ice-cream-compose-now {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.95rem;
+        height: 42px;
+    }
+
+    .nav-arrow {
+        width: 50px;
+        height: 35px;
+    }
+
+    .nav-arrow.left {
+        left: -0.5rem;
+    }
+
+    .nav-arrow.right {
+        right: 0.5rem;
+    }
+
+    .size-circle {
+        width: 45px;
+        height: 45px;
+    }
+
+    .size-icon {
+        height: 18px;
+    }
+
+    .small-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .medium-icon {
+        width: 20px;
+        height: 23px;
+    }
+
+    .large-icon {
+        width: 20px;
+        height: 26px;
+    }
+
+    .supplements-modal {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .supplements-title {
+        font-size: 1.5rem;
+    }
+
+    .supplement-item {
+        padding: 10px 12px;
+    }
+
+    .supplement-name,
+    .supplement-price {
+        font-size: 0.85rem;
+    }
+
+    .notification {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        font-size: 0.85rem;
+        padding: 12px 20px;
+    }
+}
+
+/* Extra small devices (up to 400px) */
+@media (max-width: 400px) {
+    .nav-links a {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.4rem;
+    }
+
+    .page-title {
+        font-size: 0.9rem;
+    }
+
+    .title-container {
+        margin-left: 1rem;
+    }
+
+    .product-card {
+        width: 200px;
+        max-width: 200px;
+        height: 310px;
+    }
+
+    .product-card.composing,
+    .product-card.in-cart {
+        height: 420px;
+    }
+
+    .product-image {
+        height: 130px;
+    }
+
+    .product-name {
+        font-size: 16px;
+    }
+
+    .product-description {
+        font-size: 13px;
+    }
+
+    .category-button {
+        font-size: 0.75rem;
+        width: 70px;
+    }
 }
 

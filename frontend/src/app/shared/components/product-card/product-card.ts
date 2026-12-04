@@ -3,17 +3,25 @@ import { RouterLink } from '@angular/router';
 import { CartItem, Product, toCartItem } from '@core';
 import { TndPipe } from '../../pipes/tnd.pipe';
 
+type Size = 'small' | 'medium' | 'large';
+
 @Component({
   selector: 'app-product-card',
   imports: [RouterLink, TndPipe],
   templateUrl: './product-card.html',
+  styleUrl: './product-card.css',
 })
 export class ProductCard {
   readonly product = input.required<Product>();
   readonly variant = input<'drinks' | 'bakeries' | 'ice-cream'>('bakeries');
   readonly added = output<CartItem>();
-  readonly selected = signal(false);
-  readonly size = signal<'small' | 'medium' | 'large' | null>(null);
+  readonly size = signal<Size | null>(null);
+
+  readonly sizes = [
+    { key: 'small', label: 'Small', icon: '/assets/images/small.png' },
+    { key: 'medium', label: 'Medium', icon: '/assets/images/medium.png' },
+    { key: 'large', label: 'Large', icon: '/assets/images/large.png' },
+  ] as const;
 
   price(): number {
     const base = Number(this.product().prix) || 0;
@@ -26,7 +34,7 @@ export class ProductCard {
     return base;
   }
 
-  toggleSize(next: 'small' | 'medium' | 'large'): void {
+  toggleSize(next: Size): void {
     this.size.update((current) => (current === next ? null : next));
   }
 
