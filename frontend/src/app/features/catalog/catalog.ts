@@ -40,7 +40,7 @@ export class CatalogPage implements OnInit {
       case 'drinks':
         return { eyebrow: 'Sweet Treats', highlight: "BeanGo's Drinks" };
       case 'ice-cream':
-        return { eyebrow: 'Cool Down', highlight: "BeanGo's Ice Creams" };
+        return { eyebrow: 'Cool Down', highlight: "BeanGo's Icies" };
       default:
         return { eyebrow: 'Sweet Treats', highlight: "BeanGo's Bakeries" };
     }

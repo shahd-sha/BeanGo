@@ -20,6 +20,7 @@
   border-radius: 44px;
   color: #fff;
   cursor: pointer;
+  transform: scale(0.97);
   transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
