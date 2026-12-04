@@ -1,187 +1,3 @@
-<<<<<<< HEAD
-.landing-page {
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  overflow-x: hidden;
-  font-family: 'Poppins', sans-serif;
-  background: #fff8f6;
-  color: #3d3032;
-}
-
-.hero-band {
-  background: #c44764;
-  color: #fff;
-}
-
-.landing-page header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  width: min(1180px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 1.25rem 0 0.5rem;
-  background: transparent;
-  border: 0;
-  position: relative;
-  z-index: 2;
-}
-
-.landing-page .logo img {
-  display: block;
-  height: 54px;
-  width: auto;
-}
-
-.landing-page nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2.75rem);
-}
-
-.landing-page nav a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.landing-page nav a.active,
-.landing-page nav a:hover {
-  color: #ffe4ea;
-}
-
-.landing-page .header-right {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.landing-page .phone-number {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-  white-space: nowrap;
-}
-
-.landing-page .phone-number i {
-  margin-right: 0.35rem;
-}
-
-.landing-page .points-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: transparent;
-  color: #fff;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(280px, 0.9fr) minmax(280px, 1.1fr);
-  align-items: end;
-  gap: 1rem;
-  width: min(1180px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 1.5rem 0 0;
-  min-height: 560px;
-}
-
-.hero-text h1 {
-  margin: 0 0 0.75rem;
-  display: flex;
-  flex-direction: column;
-  line-height: 0.95;
-  font-size: clamp(3rem, 6vw, 5.4rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.pure-text,
-.joy-text {
-  color: #fff;
-  font-family: 'Poppins', sans-serif;
-  font-size: inherit;
-  font-weight: 500;
-}
-
-.joy-text {
-  font-weight: 650;
-}
-
-.description-text {
-  margin: 0 0 1.25rem;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: clamp(1.15rem, 2vw, 1.7rem);
-  line-height: 1.35;
-}
-
-.image-container {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.image-container img {
-  width: clamp(72px, 9vw, 110px);
-  height: clamp(72px, 9vw, 110px);
-  object-fit: contain;
-  filter: drop-shadow(0 10px 12px rgba(90, 10, 30, 0.18));
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 2.5rem;
-}
-
-.order-btn,
-.profile-btn,
-.login-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0.7rem 1.4rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.order-btn {
-  background: #d7a3b0;
-  color: #fff;
-}
-
-.profile-btn {
-  background: #fff;
-  color: #c44764;
-}
-
-.login-link {
-  color: #fff;
-  background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-}
-
-.hero-image-container {
-  position: relative;
-  min-height: 460px;
-  height: 100%;
-=======
 ﻿/* ============================================
    General settings
    ============================================ */
@@ -411,28 +227,10 @@ nav a:hover {
   flex: 0 0 46%;
   min-width: 460px;
   z-index: 1;
->>>>>>> 4fd6f57 (landing page)
 }
 
 .hero-image-container img {
   position: absolute;
-<<<<<<< HEAD
-  object-fit: contain;
-  filter: drop-shadow(0 16px 18px rgba(80, 10, 30, 0.2));
-}
-
-.main-drink {
-  width: min(46%, 250px);
-  left: 6%;
-  bottom: 0;
-  z-index: 2;
-}
-
-.cola-image {
-  width: min(58%, 340px);
-  right: 0;
-  bottom: 0;
-=======
   display: block;
 }
 
@@ -449,62 +247,10 @@ nav a:hover {
   width: auto;
   right: 3%;
   bottom: 12%;
->>>>>>> 4fd6f57 (landing page)
   z-index: 3;
 }
 
 .beans-image {
-<<<<<<< HEAD
-  width: min(28%, 140px);
-  right: 4%;
-  bottom: 8%;
-  z-index: 4;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
-  width: min(980px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 3.5rem 0;
-  background: transparent;
-}
-
-.categories .item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.85rem;
-  text-decoration: none;
-  color: #8d4a3a;
-  font-weight: 500;
-}
-
-.categories .bubble {
-  width: min(150px, 22vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f4c9d0;
-  display: grid;
-  place-items: center;
-}
-
-.categories img {
-  width: 68%;
-  height: 68%;
-  object-fit: contain;
-  position: static;
-  margin: 0;
-}
-
-.story {
-  width: min(820px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 1rem 0 4rem;
-  background: transparent;
-  color: #4a3d40;
-=======
   width: 220px;
   height: auto;
   right: -5px;
@@ -558,19 +304,10 @@ nav a:hover {
   padding: 60px 10% 130px 10%;
   background-color: #FFFFFF;
   color: #393335;
->>>>>>> 4fd6f57 (landing page)
   text-align: center;
 }
 
 .story h2 {
-<<<<<<< HEAD
-  margin: 0 0 1rem;
-  color: #c44764;
-  letter-spacing: 0.08em;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-}
-
-=======
   color: #B83556;
   font-size: 42px;
   margin: 0 0 30px 0;
@@ -579,7 +316,6 @@ nav a:hover {
 }
 
 /* hand-written subheading — matches your design system rule */
->>>>>>> 4fd6f57 (landing page)
 .story h3 {
   margin: 1.5rem 0 0.75rem;
   color: #7eb0d4;
@@ -588,114 +324,14 @@ nav a:hover {
   font-weight: 600;
 }
 
-<<<<<<< HEAD
-.story p,
-.story-points li {
-  font-size: 1.02rem;
-  line-height: 1.7;
-=======
 .story p {
   font-size: 20px;
   margin: 0 auto 20px auto;
   max-width: 1100px;
->>>>>>> 4fd6f57 (landing page)
 }
 
 .story-points {
   list-style: none;
-<<<<<<< HEAD
-  margin: 0;
-  padding: 0;
-}
-
-.landing-page footer {
-  padding: 3rem 0 1.25rem;
-  background-color: #8eafc6;
-  background-image: linear-gradient(rgba(142, 175, 198, 0.82), rgba(142, 175, 198, 0.88)),
-    url('/assets/images/bg-coffee-beans 1.png');
-  background-size: cover;
-  background-position: center;
-  color: #4d392f;
-}
-
-.footer-content {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 2rem;
-  width: min(980px, calc(100% - 2rem));
-  margin: 0 auto;
-  text-align: left;
-}
-
-.footer-logo img {
-  height: 64px;
-  width: auto;
-  margin-bottom: 0.75rem;
-}
-
-.footer-content h4 {
-  margin: 0 0 0.6rem;
-  color: #c44764;
-  font-size: 1.35rem;
-}
-
-.footer-content p {
-  margin: 0.2rem 0;
-}
-
-.copyright {
-  width: min(980px, calc(100% - 2rem));
-  margin: 2rem auto 0;
-  text-align: center;
-  font-size: 0.8rem;
-  color: #5c463c;
-}
-
-@media (max-width: 900px) {
-  .landing-page header {
-    flex-wrap: wrap;
-  }
-
-  .landing-page nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    padding-bottom: 0.5rem;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .hero-image-container {
-    min-height: 320px;
-  }
-
-  .categories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: 2.5rem;
-  }
-
-  .footer-content {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .landing-page .logo img {
-    height: 42px;
-  }
-
-  .hero-text h1 {
-    font-size: 2.7rem;
-  }
-
-  .hero-image-container {
-    min-height: 250px;
-  }
-}
-=======
   padding: 0;
   margin: 20px 0 40px 0;
 }
@@ -864,4 +500,3 @@ footer {
     justify-content: center;
   }
 }
->>>>>>> 4fd6f57 (landing page)
