@@ -2,7 +2,20 @@
   class="product-card"
   [class.drinks-product-card]="variant() === 'drinks'"
   [class.ice-cream-product-card]="variant() === 'ice-cream'"
+  [class.active]="isActive()"
+  (mouseenter)="activate()"
+  (mouseleave)="deactivate()"
+  (focusin)="activate()"
+  (mousemove)="onMouseMove($event)"
+  (click)="select()"
 >
+  <button type="button" class="nav-arrow nav-prev" aria-label="Previous product" (click)="goTo('prev'); $event.stopPropagation()">
+    <img src="/assets/images/Vector1.png" alt="" />
+  </button>
+  <button type="button" class="nav-arrow nav-next" aria-label="Next product" (click)="goTo('next'); $event.stopPropagation()">
+    <img src="/assets/images/Vector2.png" alt="" />
+  </button>
+
   <img class="product-image" [src]="product().image" [alt]="product().name" />
 
   <h3 class="product-name">
