@@ -19,7 +19,7 @@
   <img class="product-image" [src]="product().image" [alt]="product().name" />
 
   <h3 class="product-name">
-    <a [routerLink]="['/product', product().id]" (click)="$event.stopPropagation()">{{ product().name }}</a>
+    {{ product().name }}
   </h3>
 
   <p class="product-description">{{ product().description }}</p>
