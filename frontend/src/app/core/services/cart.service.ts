@@ -3,16 +3,17 @@ import { CartItem } from '../models/cart-item';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
-  readonly items = signal<CartItem[]>([]);
-  readonly isOpen = signal(false);
-  readonly instructions = signal('');
-  readonly points = signal(10);
+  //signal() : crée un état réactif.
+  readonly items = signal<CartItem[]>([]); //Stocke les articles du panier
+  readonly isOpen = signal(false); //Indique si le panier est ouvert
+  readonly instructions = signal('');//Stocke les instructions du client
+  readonly points = signal(10); //Stocke les points
 
-  readonly total = computed(() =>
+  readonly total = computed(() => //Calcule le prix total
     this.items().reduce((sum, item) => sum + item.price * item.quantity, 0),
   );
 
-  readonly count = computed(() =>
+  readonly count = computed(() => //Calcule le nombre total d'articles
     this.items().reduce((sum, item) => sum + item.quantity, 0),
   );
 

@@ -35,11 +35,10 @@
               <select
                 class="status-select"
                 [style.backgroundColor]="statusColor(order.status)"
-                [value]="order.status"
                 (change)="updateStatus(order.id, $any($event.target).value)"
               >
                 @for (status of statuses; track status.value) {
-                  <option [value]="status.value">{{ status.text }}</option>
+                  <option [value]="status.value" [selected]="order.status === status.value">{{ status.text }}</option>
                 }
               </select>
             </td>
