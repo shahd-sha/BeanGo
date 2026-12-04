@@ -1,27 +1,29 @@
 <div class="catalog-page" [class.embed-mode]="embed()">
   <app-store-navbar [embed]="embed()" />
 
-  @if (sections().length > 1) {
-    <div class="category-selector">
-      @for (section of sections(); track section.id) {
-        <button
-          type="button"
-          class="category-button"
-          [class.active]="activeSection() === section.id"
-          (click)="selectSection(section)"
-        >
-          {{ section.label }}
-        </button>
-      }
-    </div>
-  }
+  <div class="catalog-top">
+    @if (sections().length > 1) {
+      <div class="category-selector">
+        @for (section of sections(); track section.id) {
+          <button
+            type="button"
+            class="category-button"
+            [class.active]="activeSection() === section.id"
+            (click)="selectSection(section)"
+          >
+            {{ section.label }}
+          </button>
+        }
+      </div>
+    }
 
-  <div class="title-container">
-    <h1 class="page-title" [class.ice-cream-page-title]="kind() === 'ice-cream'">
-      {{ title().eyebrow }}<br />
-      <span>{{ title().highlight }}</span> Are Here<br />
-      to Sweeten Your Day!
-    </h1>
+    <div class="title-container">
+      <h1 class="page-title" [class.ice-cream-page-title]="kind() === 'ice-cream'">
+        {{ title().eyebrow }}<br />
+        <span>{{ title().highlight }}</span> Are Here<br />
+        to Perk You Up !
+      </h1>
+    </div>
   </div>
 
   @if (loading()) {

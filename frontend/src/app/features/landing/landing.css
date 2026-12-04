@@ -1,455 +1,371 @@
-﻿/* General settings */
 .landing-page {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background-color: #B83556;
-    color: white;
-    scroll-behavior: smooth;
-  }
-  
-  /* Header */
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 5%;
-    background-color: #B83556;
-    position: relative;
-    top: 0;
-    z-index: 999;
-    border-bottom: 1px solid white;
-  }
-  
-  .logo {
-    font-size:50px;
-    font-weight: bold;
-    font-family: 'FigmaHand', sans-serif;
-  }
-  
-  nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 50px;
-    font-weight: 600;
-    transition: color 0.3s;
-  }
-  
-  nav a.active {
-    color: #741B0D; /* Active link color */
-  }
-  
-  nav a:hover {
-    color: #741B0D; /* Change color on hover */
-  }
-  
-  /* Add this to ensure the active link is not highlighted when hovering over others */
-  nav a:hover.active {
-    color: white; /* Keep the active link color white when hovering over other links */
-  }
-  
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 50px;
-  }
-  
-  .points-btn {
-    background-color: white;
-    color: #B83556;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  
-  /* Hero */
-  .hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 40px 5% 60px 5%;
-    position: relative;
-    overflow: hidden;
-    min-height: 520px;
-  }
-  
-  .hero-text {
-    max-width: 800px;
-    margin-top: -0px; /* Adjust this value to move the text higher */
-    margin-bottom: 10px; /* Reduce margin below hero text */
-  }
-  
-  .hero-text h1 {
-    font-size: 70px; /* Adjust the overall size of the heading */
-    margin-bottom: 20px;
-  }
-  
-  .hero-text h1 .pure-text {
-    color: #E6E6E6; /* A less bright white color */
-    font-family: 'Inter', sans-serif; /* Ensure you have the Inter font imported */
-    font-weight: 400; /* Adjust weight to 400 for mixed 140 */
-    font-size: 70px; /* Adjust size for "PURE" to be smaller */
-  }
-  
-  .hero-text h1 .joy-text {
-    color: #FFFFFF; /* Set color to white */
-    font-family: 'Poppins', sans-serif; /* Keep the existing font for this part */
-    font-size: 70px; /* Adjust size for "JOY ON THE GO!" to be smaller */
-  }
-  
-  .hero-text p {
-    font-size: 30px;
-    margin-bottom: 30px;
-  }
-  
-  .hero-text p.description-text {
-    color: #E6E6E6; /* Same color as the word "PURE" */
-    font-family: 'Poppins', sans-serif; /* Use the same font family */
-    font-size: 26px; /* Set the size to 26px */
-    margin-bottom: 20px; /* Optional: Add some margin below */
-  }
-  
-  .hero-buttons {
-    margin-top: 10px; /* Reduce margin to minimize space below buttons */
-    margin-bottom: 0;
-  }
-  
-  .order-btn,
-  .profile-btn {
-    background-color: white;
-    color: #B83556;
-    border: none;
-    padding: 14px 28px; /* Increase padding for a larger button */
-    border-radius: 25px;
-    margin-right: 10px;
-    font-weight: 600;
-    font-size: 16px; /* Increase font size for better visibility */
-    cursor: pointer;
-    transition: transform 0.3s; /* Smooth transition for transform */
-  }
-  
-  .order-btn:hover,
-  .profile-btn:hover {
-    transform: scale(1.1); /* Scale the button up by 10% */
-  }
-  
-  /* Images inside hero */
-  .hero-image-container {
-    position: relative;
-  }
-  
-  .hero-image-container img {
-    margin: -40px;
-  }
-  
-  /* Categories */
-  .categories {
-    display: flex;
-    justify-content: space-around; /* Adjusts spacing between items */
-    align-items: center;
-    margin: -10px 0; /* Control spacing above and below the section */
-    padding: -40px 0; /* Reduce padding to make the section shorter */
-    background-color: #F8E1E1; /* Keep background color */
-    border-radius: 8px; /* Optional: Add border radius for rounded corners */
-  }
-  
-  .categories .item {
-    text-align: center;
-    margin: 0 10px; /* Control spacing between items */
-   
-    background-size: 80px; /* Ensure the entire image is visible */
-    background-repeat: no-repeat; /* Prevent the background from repeating */
-    padding: 40px; /* Adjust padding to create space for the background */
-    border-radius: 8px; /* Optional: Add border radius for rounded corners */
-     /* Center the background image */
-  }
-  
-  .categories img {
-    /* width: 90px; */ /* Comment this out or remove it */
-    height: auto; /* Maintain aspect ratio */
-    object-fit: contain; /* Ensure the image fits within the specified width */
-    margin-bottom: 5px; /* Decrease space below each image */
-  }
-  
-  .categories p {
-    color: #741B0D; /* Keep the text color */
-    margin-top: 10px; /* Adjust this value to move the text up or down */
-    margin-bottom: 5px; /* Adjust this value to control space below the text */
-    font-weight: 600; /* Keep the existing font weight */
-    text-align: center; /* Center the text */
-  }
-  
-  .coffee-text {
-    color: #741B0D; /* Set the text color */
-    margin-top: 10px; /* Adjust this value to move the text up or down */
-    margin-bottom: 5px; /* Space below the text */
-    position: relative; /* Allows for positioning adjustments */
-    left: 200px; /* Adjust this value to move left or right */
-  }
-  
-  .iced-drinks-text {
-    color: #741B0D; /* Set the text color */
-    margin-top: 10px; /* Adjust this value to move the text up or down */
-    margin-bottom: 100px; /* Space below the text */
-    position: relative; /* Allows for positioning adjustments */
-    left: 70px; /* Adjust this value to move left or right */
-  }
-  
-  .ice-cream-text {
-    color: #741B0D; /* Set the text color */
-    margin-top: 10px; /* Adjust this value to move the text up or down */
-    margin-bottom: 100px; /* Space below the text */
-    position: relative; /* Allows for positioning adjustments */
-    left: -60px; /* Adjust this value to move left or right */
-  }
-  
-  .bakeries-text {
-    color: #741B0D; /* Set the text color */
-    margin-top: 10px; /* Adjust this value to move the text up or down */
-    margin-bottom: 10px; /* Space below the text */
-    position: relative; /* Allows for positioning adjustments */
-    left: -200px; /* Adjust this value to move left or right */
-  }
-  
-  /* Story */
-  .story {
-    padding: 130px 5%; /* Increase padding for more space */
-    background-color: #ffffff; /* Keep background color white */
-    color: #393335; /* Text color */
-    text-align: center; /* Center align text */
-    border-radius: 8px; /* Optional: Add border radius for rounded corners */
-  }
-  
-  .story h2 {
-    color: #B83556;
-    font-size: 36px; /* Heading size */
-    margin-bottom: 20px; /* Space below the heading */
-    font-weight: bold; /* Bold text */
-  }
-  
-  .story h3 {
-    font-size: 24px; /* Subheading size */
-    color: #A0C4E1; /* Light blue color for subheading */
-    margin: 20px 0; /* Space around the subheading */
-    font-family: 'FigmaHand', sans-serif; /* Set font to FigmaHand */
-    font-weight: bold; /* Ensure the font is bold */
-  }
-  
-  .story p {
-    font-size: 18px; /* Paragraph font size */
-    margin-bottom: 20px; /* Space below the paragraph */
-  }
-  
-  .story-points {
-    list-style: none; /* Remove default list styling */
-    padding: 0; /* Remove padding */
-    margin: 20px 0; /* Space around the list */
-  }
-  
-  .story-points li {
-    margin: 10px 0; /* Space between list items */
-    font-size: 18px; /* Font size for list items */
-  }
-  
-  /* Footer */
-  footer {
-    padding: 40px 5%;
-    background-color: #81A9C3; /* Fallback color */
-    background-image: url('/assets/images/bg-coffee-beans 1.png'); /* Path to your image */
-    background-size: cover; /* Cover the entire footer */
-    background-position: center; /* Center the image */
-    background-repeat: no-repeat; /* Prevent the image from repeating */
-    text-align: center; /* Center align text */
-  }
-  
-  .footer-content {
-    display: flex;
-    justify-content: center; /* Center the footer content */
-    flex-wrap: wrap; /* Allow wrapping of content */
-    max-width: 1200px; /* Set a max width for the footer content */
-    margin: 0 auto; /* Center the footer content */
-  }
-  
-  .footer-content div {
-    margin-bottom: 20px;
-    flex: 1; /* Allow items to grow equally */
-    min-width: 200px; /* Set a minimum width for each item */
-  }
-  
-  .footer-content h4 {
-    color: #B83556; /* Set text color to #B83556 */
-    font-family: 'Quicksand', sans-serif; /* Use Quicksand font */
-    font-weight: bold; /* Make the font bold */
-    font-size: 20px; /* Adjust size as needed */
-  }
-  
-  .footer-content .beango {
-    font-family: 'FigmaHand', sans-serif; /* Use FigmaHand font */
-    font-weight: bold; /* Make the font bold */
-    font-size: 90px; /* Set font size to 70px */
-    color: #B83556; /* Set color to match the theme */
-  }
-  
-  .footer-content p {
-    margin: 5px 0;
-  }
-  
-  .copyright {
-    margin-top: 20px;
-    font-size: 14px;
-  }
-  
-  .image-container {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-  }
-  
-  .image-item {
-    flex: 0 0 auto;
-  }
-  
-  .image-1 {
-    width: 160px; /* Adjust size for Image 1 */
-    height: auto; /* Maintain aspect ratio */
-    margin: -30px 0 0 0; /* Adjust top, right, bottom, left margins */
-    transform: translateY(5px); /* Move down by 5px */
-  }
-  
-  .image-2 {
-    width: 140px; /* Adjust size for Image 2 */
-    height: auto; /* Maintain aspect ratio */
-    margin: 5px 0 0 10px; /* Adjust top, right, bottom, left margins */
-    transform: translateY(-5px); /* Move up by 5px */
-  }
-  
-  .image-3 {
-    width: 110px; /* Adjust size for Image 3 */
-    height: auto; /* Maintain aspect ratio */
-    margin: -10px 0 0 40px; /* Adjust top, right, bottom, left margins */
-    transform: translateY(10px); /* Move down by 10px */
-  }
-  
-  @font-face {
-    font-family: 'FigmaHand';
-    src: local('Poppins');
-    font-weight: bold;
-  }
-  
-  .pure-text {
-    color: #E6E6E6; /* A less bright white color */
-    font-family: 'Inter', sans-serif; /* Ensure you have the Inter font imported */
-    font-weight: 400; /* Adjust weight to 400 for mixed 140 */
-    font-size: 60px; /* Adjust size for "PURE" to be smaller */
-  }
-  
-  .joy-text {
-    color: #FFFFFF; /* Set color to white */
-    font-family: 'Poppins', sans-serif; /* Keep the existing font for this part */
-    font-size: 70px; /* Adjust size for "JOY ON THE GO!" to be smaller */
-  }
-  
-  .description-text {
-    color: #E6E6E6; /* Same color as the word "PURE" */
-    font-family: 'Poppins', sans-serif; /* Use the same font family */
-    font-size: 26px; /* Set the size to 26px */
-    margin-bottom: 20px; /* Optional: Add some margin below */
-  }
-  
-  .background-image {
-    position: absolute; /* Position it absolutely within the hero section */
-    top: 50px; /* Align it to the top */
-    left: -1150Px; /* Align it to the left */
-    right: 0; /* Stretch it to the right */
-    bottom: -0px; /* Adjust this value to move the image further down */
-    background-image: url('/assets/images/Asset 5.png'); /* Path to your image */
-    background-size: 16%; /* Set the size to 20% of the container */
-    background-position: center; /* Center the image */
-    background-repeat: no-repeat; /* Prevent the image from repeating */
-    z-index: -1; /* Send it to the back */
-  }
-  
-  .main-drink {
-    width: 280px;
-    height: auto;
-    margin: 0;
-    position: relative;
-  }
-  
-  .cola-image {
-    width: 220px;
-    height: auto;
-    margin: 0;
-    position: relative;
-  }
-  
-  .beans-image {
-    width: 180px;
-    height: auto;
-    margin: 0;
-    position: relative;
-  }
-  
-  .hero-image-container {
-    min-width: 420px;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: #fff8f6;
+  color: #3d3032;
+}
+
+.hero-band {
+  background: #c44764;
+  color: #fff;
+}
+
+.landing-page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 0.5rem;
+  background: transparent;
+  border: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.landing-page .logo img {
+  display: block;
+  height: 54px;
+  width: auto;
+}
+
+.landing-page nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.75rem);
+}
+
+.landing-page nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.landing-page nav a.active,
+.landing-page nav a:hover {
+  color: #ffe4ea;
+}
+
+.landing-page .header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.landing-page .phone-number {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.landing-page .phone-number i {
+  margin-right: 0.35rem;
+}
+
+.landing-page .points-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(280px, 1.1fr);
+  align-items: end;
+  gap: 1rem;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 0;
+  min-height: 560px;
+}
+
+.hero-text h1 {
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.pure-text,
+.joy-text {
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.joy-text {
+  font-weight: 650;
+}
+
+.description-text {
+  margin: 0 0 1.25rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  line-height: 1.35;
+}
+
+.image-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.image-container img {
+  width: clamp(72px, 9vw, 110px);
+  height: clamp(72px, 9vw, 110px);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(90, 10, 30, 0.18));
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.order-btn,
+.profile-btn,
+.login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.order-btn {
+  background: #d7a3b0;
+  color: #fff;
+}
+
+.profile-btn {
+  background: #fff;
+  color: #c44764;
+}
+
+.login-link {
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.hero-image-container {
+  position: relative;
+  min-height: 460px;
+  height: 100%;
+}
+
+.hero-image-container img {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 18px rgba(80, 10, 30, 0.2));
+}
+
+.main-drink {
+  width: min(46%, 250px);
+  left: 6%;
+  bottom: 0;
+  z-index: 2;
+}
+
+.cola-image {
+  width: min(58%, 340px);
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+}
+
+.beans-image {
+  width: min(28%, 140px);
+  right: 4%;
+  bottom: 8%;
+  z-index: 4;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: min(980px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3.5rem 0;
+  background: transparent;
+}
+
+.categories .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #8d4a3a;
+  font-weight: 500;
+}
+
+.categories .bubble {
+  width: min(150px, 22vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4c9d0;
+  display: grid;
+  place-items: center;
+}
+
+.categories img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  position: static;
+  margin: 0;
+}
+
+.story {
+  width: min(820px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1rem 0 4rem;
+  background: transparent;
+  color: #4a3d40;
+  text-align: center;
+}
+
+.story h2 {
+  margin: 0 0 1rem;
+  color: #c44764;
+  letter-spacing: 0.08em;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.story h3 {
+  margin: 1.5rem 0 0.75rem;
+  color: #7eb0d4;
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 600;
+}
+
+.story p,
+.story-points li {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.story-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.landing-page footer {
+  padding: 3rem 0 1.25rem;
+  background-color: #8eafc6;
+  background-image: linear-gradient(rgba(142, 175, 198, 0.82), rgba(142, 175, 198, 0.88)),
+    url('/assets/images/bg-coffee-beans 1.png');
+  background-size: cover;
+  background-position: center;
+  color: #4d392f;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 2rem;
+  width: min(980px, calc(100% - 2rem));
+  margin: 0 auto;
+  text-align: left;
+}
+
+.footer-logo img {
+  height: 64px;
+  width: auto;
+  margin-bottom: 0.75rem;
+}
+
+.footer-content h4 {
+  margin: 0 0 0.6rem;
+  color: #c44764;
+  font-size: 1.35rem;
+}
+
+.footer-content p {
+  margin: 0.2rem 0;
+}
+
+.copyright {
+  width: min(980px, calc(100% - 2rem));
+  margin: 2rem auto 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #5c463c;
+}
+
+@media (max-width: 900px) {
+  .landing-page header {
+    flex-wrap: wrap;
   }
 
-  .hero-image-container .main-drink,
-  .hero-image-container .cola-image,
-  .hero-image-container .beans-image {
-    position: relative;
-    top: auto;
-    left: auto;
-    margin: 0;
+  .landing-page nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-bottom: 0.5rem;
   }
-  
-  .coffee-image {
-    width: 90px; /* Set the desired width for the coffee image */
-    height: auto; /* Maintain aspect ratio */
-    margin: 60px 0 5px 0; /* Keep the existing margin */
-    position: relative; /* Allows for positioning adjustments */
-    left: 200px; /* Adjust this value to move left or right */
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
   }
-  
-  .iced-drinks-image {
-    width: 100px; /* Set the desired width for the iced drinks image */
-    height: auto; /* Maintain aspect ratio */
-    margin: 50px 0 10px 0; /* Keep the existing margin */
-    position: relative; /* Allows for positioning adjustments */
-    left: 70px; /* Adjust this value to move left or right */
+
+  .hero-image-container {
+    min-height: 320px;
   }
-  
-  .ice-cream-image {
-    width: 100px; /* Set the desired width for the ice cream image */
-    height: auto; /* Maintain aspect ratio */
-    margin: 50px 0 5px 0; /* Keep the existing margin */
-    position: relative; /* Allows for positioning adjustments */
-    left: -60px; /* Adjust this value to move left or right */
+
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 2.5rem;
   }
-  
-  .bakeries-image {
-    width: 120px; /* Increase the width for the bakeries image */
-    height: auto; /* Maintain aspect ratio */
-    margin: 120px 0 5px 0; /* Keep the existing margin */
-    position: relative; /* Allows for positioning adjustments */
-    left: -200px; /* Adjust this value to move left or right */
+
+  .footer-content {
+    grid-template-columns: 1fr;
   }
-  
-  /* Individual adjustments for each category item */
-  .coffee-item {
-    background-position: 80px 20px; /* Adjust this value to control the background position */
+}
+
+@media (max-width: 560px) {
+  .landing-page .logo img {
+    height: 42px;
   }
-  
-  .iced-drinks-item {
-    background-position: 15px 25px; /* Adjust this value to control the background position */
+
+  .hero-text h1 {
+    font-size: 2.7rem;
   }
-  
-  .ice-cream-item {
-    background-position: 0px 0px; /* Adjust this value to control the background position */
+
+  .hero-image-container {
+    min-height: 250px;
   }
-  
-  .bakeries-item {
-    background-position: -10px -5px; /* Adjust this value to control the background position */
-  }
-  
+}
