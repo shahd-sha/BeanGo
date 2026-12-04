@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartItem, Product, toCartItem } from '@core';
 import { TndPipe } from '../../pipes/tnd.pipe';
@@ -11,7 +11,7 @@ type Size = 'small' | 'medium' | 'large';
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })
-export class ProductCard {
+export class ProductCard implements OnInit {
   /** Shared by every card, so only one card is active at a time. */
   private static readonly activeEl = signal<HTMLElement | null>(null);
 
@@ -30,6 +30,13 @@ export class ProductCard {
     { key: 'medium', label: 'Medium', icon: '/assets/images/medium.png' },
     { key: 'large', label: 'Large', icon: '/assets/images/large.png' },
   ] as const;
+
+  ngOnInit(): void {
+    // Drinks start on the medium cup.
+    if (this.variant() === 'drinks') {
+      this.size.set('medium');
+    }
+  }
 
   price(): number {
     const base = Number(this.product().prix) || 0;
