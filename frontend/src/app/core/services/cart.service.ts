@@ -1,3 +1,4 @@
+//partage le panier
 import { Injectable, computed, signal } from '@angular/core';
 import { CartItem } from '../models/cart-item';
 

@@ -185,6 +185,50 @@
   resize: none;
 }
 
+/* Guest Name Section */
+.guest-name-section {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #fff9f7;
+  border: 2px solid #C04B68;
+  border-radius: 8px;
+}
+
+.guest-name-section label {
+  display: block;
+  font-weight: bold;
+  color: #583732;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.guest-name-input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.guest-name-input:focus {
+  outline: none;
+  border-color: #C04B68;
+  box-shadow: 0 0 0 3px rgba(192, 75, 104, 0.1);
+}
+
+.guest-name-input::placeholder {
+  color: #999;
+}
+
+.info-text {
+  display: block;
+  color: #666;
+  font-size: 12px;
+  margin-top: 5px;
+  font-style: italic;
+}
+
 /* Cart Total & Buttons */
 .cart-total {
   margin-top: 20px;

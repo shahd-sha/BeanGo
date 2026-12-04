@@ -30,6 +30,21 @@
     <p class="empty-message">Your cart is empty ☕</p>
   }
 
+  @if (!auth.user()) {
+    <div class="guest-name-section">
+      <label for="guestName">Your Name: *</label>
+      <input
+        type="text"
+        id="guestName"
+        [ngModel]="guestName()"
+        (ngModelChange)="guestName.set($event)"
+        placeholder="Enter your name..."
+        class="guest-name-input"
+      />
+      <small class="info-text">Required for order identification</small>
+    </div>
+  }
+
   <div class="order-instruction">
     <label for="instructions">Order Instruction:</label>
     <textarea

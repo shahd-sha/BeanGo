@@ -45,7 +45,7 @@ export class CatalogPage implements OnInit {
         return { eyebrow: 'Sweet Treats', highlight: "BeanGo's Bakeries" };
     }
   }
-
+//Le service utilise items.update(...) pour ajouter l’article au panier. Si l’article existe déjà, il met à jour la quantité. Sinon, il ajoute un nouvel article au tableau items. Ensuite, il ouvre le panier en appelant this.open().
   addToCart(item: CartItem): void {
     this.cart.add(item);
   }

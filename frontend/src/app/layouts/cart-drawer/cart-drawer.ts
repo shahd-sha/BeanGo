@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, inject } from '@angular/core';
+import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService, CartService, OrderService } from '@core';
@@ -14,16 +14,25 @@ import { TndPipe } from '@shared/pipes/tnd.pipe';
 export class CartDrawer {
   readonly cart = inject(CartService);
   private readonly orders = inject(OrderService);
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
+  
+  readonly guestName = signal<string>('');
 
   async placeOrder(): Promise<void> {
     const items = this.cart.items();
     if (!items.length) {
       return;
     }
+
+    // Vérifier si l'utilisateur non authentifié a saisi un nom
+    if (!this.auth.user() && !this.guestName().trim()) {
+      alert('Please enter your name before placing the order.');
+      return;
+    }
+
     try {
       await this.orders.create({
-        customer: this.auth.user()?.fullName,
+        customer: this.auth.user()?.fullName || this.guestName().trim() || 'Guest',
         description: this.cart.instructions(),
         fulfillment: 'On Site',
         items: items.map((item) => ({
@@ -36,6 +45,7 @@ export class CartDrawer {
       });
       alert('Your BeanGo order is on its way!');
       this.cart.clear();
+      this.guestName.set(''); // Réinitialiser le nom
       this.cart.close();
     } catch {
       alert('The order could not be sent. Check that the API is running.');
