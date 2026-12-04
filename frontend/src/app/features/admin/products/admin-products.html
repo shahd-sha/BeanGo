@@ -10,7 +10,16 @@
   </header>
 
   <div class="container">
-    <h2>Add New Product to Catalog</h2>
+    <div class="page-header">
+      <h2>Product Catalog Management</h2>
+      <button type="button" class="btn-toggle-form" (click)="toggleForm()">
+        @if (showForm()) {
+          <span>✕ Cancel</span>
+        } @else {
+          <span>+ New Product</span>
+        }
+      </button>
+    </div>
 
     @if (error()) {
       <div class="alert alert-error">{{ error() }}</div>
@@ -20,105 +29,179 @@
       <div class="alert alert-success">{{ success() }}</div>
     }
 
-    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
-      <div class="form-group">
-        <label for="name">Product Name *</label>
-        <input
-          type="text"
-          id="name"
-          formControlName="name"
-          placeholder="e.g., Caramel Latte"
-          class="form-control"
-        />
-        @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
-          <span class="error-text">Name is required (min 3 characters)</span>
-        }
-      </div>
+    @if (loadError()) {
+      <div class="alert alert-error">{{ loadError() }}</div>
+    }
 
-      <div class="form-group">
-        <label for="description">Description *</label>
-        <textarea
-          id="description"
-          formControlName="description"
-          placeholder="e.g., Smooth espresso with caramel flavor"
-          rows="3"
-          class="form-control"
-        ></textarea>
-        @if (productForm.get('description')?.invalid && productForm.get('description')?.touched) {
-          <span class="error-text">Description is required (min 10 characters)</span>
-        }
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="category">Category *</label>
-          <select id="category" formControlName="category" class="form-control">
-            <option value="">Select a category</option>
-            @for (cat of categories; track cat.value) {
-              <option [value]="cat.value">{{ cat.label }}</option>
+    <!-- Formulaire d'ajout (affiché si showForm() est true) -->
+    @if (showForm()) {
+      <div class="form-section">
+        <h3>Add New Product</h3>
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+          <div class="form-group">
+            <label for="name">Product Name *</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              placeholder="e.g., Caramel Latte"
+              class="form-control"
+            />
+            @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+              <span class="error-text">Name is required (min 3 characters)</span>
             }
-          </select>
-          @if (productForm.get('category')?.invalid && productForm.get('category')?.touched) {
-            <span class="error-text">Category is required</span>
-          }
-        </div>
+          </div>
 
-        <div class="form-group">
-          <label for="size">Size (Optional)</label>
-          <select id="size" formControlName="size" class="form-control">
-            <option value="">No specific size</option>
-            @for (s of sizes; track s.value) {
-              <option [value]="s.value">{{ s.label }}</option>
+          <div class="form-group">
+            <label for="description">Description *</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              placeholder="e.g., Smooth espresso with caramel flavor"
+              rows="3"
+              class="form-control"
+            ></textarea>
+            @if (productForm.get('description')?.invalid && productForm.get('description')?.touched) {
+              <span class="error-text">Description is required (min 10 characters)</span>
             }
-          </select>
-        </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Category *</label>
+              <select id="category" formControlName="category" class="form-control">
+                <option value="">Select a category</option>
+                @for (cat of categories; track cat.value) {
+                  <option [value]="cat.value">{{ cat.label }}</option>
+                }
+              </select>
+              @if (productForm.get('category')?.invalid && productForm.get('category')?.touched) {
+                <span class="error-text">Category is required</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="size">Size (Optional)</label>
+              <select id="size" formControlName="size" class="form-control">
+                <option value="">No specific size</option>
+                @for (s of sizes; track s.value) {
+                  <option [value]="s.value">{{ s.label }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prix">Price (DT) *</label>
+              <input
+                type="number"
+                id="prix"
+                formControlName="prix"
+                placeholder="e.g., 8.50"
+                step="0.01"
+                min="0"
+                class="form-control"
+              />
+              @if (productForm.get('prix')?.invalid && productForm.get('prix')?.touched) {
+                <span class="error-text">Price must be greater than 0</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="image">Image URL *</label>
+              <input
+                type="text"
+                id="image"
+                formControlName="image"
+                placeholder="e.g., /assets/cart/caramel-latte.png"
+                class="form-control"
+              />
+              @if (productForm.get('image')?.invalid && productForm.get('image')?.touched) {
+                <span class="error-text">Image URL is required</span>
+              }
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn-submit"
+              [disabled]="isSubmitting()"
+            >
+              @if (isSubmitting()) {
+                <span>Adding Product...</span>
+              } @else {
+                <span>+ Add Product</span>
+              }
+            </button>
+          </div>
+        </form>
       </div>
+    }
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="prix">Price (DT) *</label>
-          <input
-            type="number"
-            id="prix"
-            formControlName="prix"
-            placeholder="e.g., 8.50"
-            step="0.01"
-            min="0"
-            class="form-control"
-          />
-          @if (productForm.get('prix')?.invalid && productForm.get('prix')?.touched) {
-            <span class="error-text">Price must be greater than 0</span>
-          }
-        </div>
-
-        <div class="form-group">
-          <label for="image">Image URL *</label>
+    <!-- Liste des produits -->
+    <div class="products-section">
+      <div class="section-header">
+        <h3>Existing Products ({{ filteredProducts().length }}{{ searchQuery() ? ' / ' + products().length : '' }})</h3>
+        
+        <!-- Barre de recherche -->
+        <div class="search-container">
           <input
             type="text"
-            id="image"
-            formControlName="image"
-            placeholder="e.g., /assets/cart/caramel-latte.png"
-            class="form-control"
+            class="search-input"
+            placeholder="Search by name, category, description, or price..."
+            [value]="searchQuery()"
+            (input)="onSearchChange($event)"
           />
-          @if (productForm.get('image')?.invalid && productForm.get('image')?.touched) {
-            <span class="error-text">Image URL is required</span>
+          @if (searchQuery()) {
+            <button type="button" class="btn-clear-search" (click)="clearSearch()" title="Clear search">
+              ✕
+            </button>
           }
         </div>
       </div>
+      
+      @if (searchQuery() && filteredProducts().length === 0) {
+        <p class="no-results">
+          No products found for "{{ searchQuery() }}". Try a different search term.
+        </p>
+      }
+      
+      @if (!searchQuery() && products().length === 0 && !loadError()) {
+        <p class="no-products">No products found. Add your first product above!</p>
+      }
 
-      <div class="form-actions">
-        <button
-          type="submit"
-          class="btn-submit"
-          [disabled]="isSubmitting()"
-        >
-          @if (isSubmitting()) {
-            <span>Adding Product...</span>
-          } @else {
-            <span>+ Add Product</span>
-          }
-        </button>
+      <div class="products-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <div class="product-card">
+            <div class="product-image">
+              <img [src]="product.image" [alt]="product.name" />
+            </div>
+            <div class="product-info">
+              <h4>{{ product.name }}</h4>
+              <p class="product-description">{{ product.description }}</p>
+              <div class="product-meta">
+                <span class="product-category">{{ getCategoryLabel(product.category || '') }}</span>
+                @if (product.size) {
+                  <span class="product-size">{{ product.size }}</span>
+                }
+              </div>
+              <div class="product-footer">
+                <span class="product-price">{{ product.prix }} DT</span>
+                <button 
+                  type="button" 
+                  class="btn-delete" 
+                  (click)="deleteProduct(product)"
+                  title="Delete product"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        }
       </div>
-    </form>
+    </div>
   </div>
 </div>

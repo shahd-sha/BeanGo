@@ -81,4 +81,10 @@ export class ProductService {
       this.http.post<Product>(`${environment.apiUrl}/products`, product),
     );
   }
+
+  deleteProduct(id: string): Promise<void> {
+    return firstValueFrom(
+      this.http.delete<void>(`${environment.apiUrl}/products/${id}`),
+    );
+  }
 }
