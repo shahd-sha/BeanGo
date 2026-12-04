@@ -1,4 +1,5 @@
 <div class="landing-page">
+<<<<<<< HEAD
   <div class="hero-band">
     <header id="home">
       <a class="logo" href="#home" (click)="scrollTo('home', $event)">
@@ -25,12 +26,55 @@
           <span class="joy-text">THE GO !</span>
         </h1>
         <p class="description-text">Drinks, Bakeries, Ice Cream<br />Fresh, Fast &amp; Flavorful!</p>
+=======
+  <!-- ================= HEADER ================= -->
+  <header id="home">
+    <a href="#home" class="logo">
+      <img src="/assets/images/BeanGo.png" alt="BeanGo" />
+    </a>
+    <nav>
+      <a href="#home" [class.active]="activeSection === 'home'" (click)="scrollTo('home', $event)">Home</a>
+      <a href="#our-story" [class.active]="activeSection === 'our-story'" (click)="scrollTo('our-story', $event)">About Us</a>
+      <a href="#contact" [class.active]="activeSection === 'contact'" (click)="scrollTo('contact', $event)">Contact</a>
+    </nav>
+    <div class="header-right">
+      <span class="phone-number">
+        <svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        29 008 173
+      </span>
+      <button type="button" class="points-btn" (click)="cart.open()">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        {{ cart.points() }} Points
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HERO (full screen on land) ================= -->
+  <section class="hero">
+    <!-- big translucent donut behind the text, like the design -->
+    <div class="hero-donut-bg"></div>
+    <!-- soft ring behind the drinks -->
+    <div class="hero-ring"></div>
+
+    <div class="hero-text">
+      <h1>
+        <span class="pure-text">PURE</span>
+        <span class="joy-text">JOY ON<br />THE GO!</span>
+      </h1>
+      <p class="description-text">Drinks, Bakeries, Ice Cream<br />Fresh, Fast &amp; Flavorful!</p>
+>>>>>>> 4fd6f57 (landing page)
 
         <div class="image-container">
           <img src="/assets/images/icedcoffee2.png" alt="Iced coffee" />
           <img src="/assets/images/2.png" alt="Ice cream cone" />
           <img src="/assets/images/donuts.png" alt="Donut" />
         </div>
+<<<<<<< HEAD
 
         <div class="hero-buttons">
           <a routerLink="/menu" class="order-btn">Skip</a>
@@ -46,8 +90,32 @@
       </div>
     </section>
   </div>
+=======
+        <div class="image-item">
+          <img src="/assets/images/1.png" alt="Soft serve" class="small-image image-2" />
+        </div>
+        <div class="image-item">
+          <img src="/assets/images/Biscuits (1).png" alt="Donut" class="small-image image-3" />
+        </div>
+      </div>
 
+      <div class="hero-buttons">
+        <a routerLink="/menu"><button type="button" class="skip-btn">Skip</button></a>
+        <a routerLink="/signup"><button type="button" class="profile-btn">Create Profile</button></a>
+      </div>
+    </div>
+
+    <div class="hero-image-container">
+      <img src="/assets/images/image 6.png" alt="Cola glass" class="cola-image" />
+      <img src="/assets/images/icedcoffee2.png" alt="Main drink" class="main-drink" />
+      <img src="/assets/images/image 1.png" alt="Coffee beans" class="beans-image" />
+    </div>
+  </section>
+>>>>>>> 4fd6f57 (landing page)
+
+  <!-- ================= CATEGORIES (white scroll area) ================= -->
   <section class="categories">
+<<<<<<< HEAD
     <a class="item" routerLink="/drinks">
       <span class="bubble"><img src="/assets/images/drink1.png" alt="" /></span>
       <span>coffee</span>
@@ -64,8 +132,35 @@
       <span class="bubble"><img src="/assets/images/donuts.png" alt="" /></span>
       <span>bakeries</span>
     </a>
+=======
+    <div class="item">
+      <div class="item-circle">
+        <img class="category-image" src="/assets/images/drink1.png" alt="coffee" />
+      </div>
+      <p class="category-text">coffee</p>
+    </div>
+    <div class="item">
+      <div class="item-circle">
+        <img class="category-image" src="/assets/images/image 7.png" alt="Iced drinks" />
+      </div>
+      <p class="category-text">iced drinks</p>
+    </div>
+    <div class="item">
+      <div class="item-circle">
+        <img class="category-image" src="/assets/images/2.png" alt="Ice cream" />
+      </div>
+      <p class="category-text">ice-cream</p>
+    </div>
+    <div class="item">
+      <div class="item-circle">
+        <img class="category-image" src="/assets/images/pngegg (2) 2.png" alt="Bakeries" />
+      </div>
+      <p class="category-text">bakeries</p>
+    </div>
+>>>>>>> 4fd6f57 (landing page)
   </section>
 
+  <!-- ================= OUR STORY (same white background) ================= -->
   <section class="story" id="our-story">
     <h2>OUR STORY</h2>
     <p>
@@ -86,9 +181,11 @@
     </p>
   </section>
 
+  <!-- ================= FOOTER ================= -->
   <footer id="contact">
     <div class="footer-content">
       <div class="footer-logo">
+<<<<<<< HEAD
         <img src="/assets/images/logo.png" alt="BeanGo" />
         <p>We're here to keep your day running smoothly — just like your coffee!</p>
       </div>
@@ -106,5 +203,29 @@
       </div>
     </div>
     <p class="copyright">Copyright © 2026 BeanGo. All rights reserved.</p>
+=======
+        <img src="/assets/images/BeanGo.png" alt="BeanGo" class="footer-beango" />
+        <p>We're here to keep your day running<br />smoothly — just like your coffee.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">t</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="Pinterest">p</a>
+          <a href="#" aria-label="Google">g</a>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>329 Queensberry Street, North<br />Melbourne<br />VIC 3051, Australia.</p>
+        <p>123 456 7890</p>
+        <p>support&#64;beango.com</p>
+      </div>
+      <div class="footer-hours">
+        <h4>Opening Hour</h4>
+        <p>Monday - Friday: 6am - 9pm<br />Saturday: 6am - 10pm<br />Sunday: Closed<br />*Close on special days</p>
+      </div>
+    </div>
+    <p class="copyright">Copyright &copy; 2026 BeanGo. All rights reserved.</p>
+>>>>>>> 4fd6f57 (landing page)
   </footer>
 </div>

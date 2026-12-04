@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .landing-page {
   width: 100%;
   min-height: 100vh;
@@ -180,10 +181,242 @@
   position: relative;
   min-height: 460px;
   height: 100%;
+=======
+﻿/* ============================================
+   General settings
+   ============================================ */
+.landing-page {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #B83556;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 90px;
+  padding: 0 5%;
+  background-color: #B83556;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.logo img {
+  height: 55px;
+  width: auto;
+  display: block;
+}
+
+nav {
+  display: flex;
+  gap: 50px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+nav a.active,
+nav a:hover {
+  color: #741B0D;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.phone-number {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.phone-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.points-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  color: #B83556;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.cart-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.points-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   Hero — covers the whole first screen
+   ============================================ */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  min-height: calc(100vh - 90px);   /* fill the viewport below the header */
+  padding: 0 5%;
+  position: relative;
+  overflow: hidden;
+  background-color: #B83556;
+}
+
+/* big translucent donut behind the headline (Asset 5) */
+.hero-donut-bg {
+  position: absolute;
+  top: -70px;
+  left: -120px;
+  width: 540px;
+  height: 540px;
+  background: url('/assets/images/Asset 5.png') center / contain no-repeat;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* soft ring behind the drinks, right side */
+.hero-ring {
+  position: absolute;
+  right: 20%;
+  bottom: -180px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+/* ---------- left text column ---------- */
+.hero-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 48%;
+  padding: 30px 0;
+}
+
+.hero-text h1 {
+  margin: 0 0 22px 0;
+  line-height: 1.05;
+  font-size: clamp(3.2rem, 6.2vw, 5.8rem);
+  letter-spacing: 1px;
+}
+
+.hero-text h1 .pure-text {
+  color: #E6E6E6;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  margin-right: 12px;
+}
+
+.hero-text h1 .joy-text {
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+.hero-text p.description-text {
+  color: #F2C9D6;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.35;
+  font-weight: 400;
+  margin: 0 0 40px 0;
+}
+
+/* three small images under the description */
+.image-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 70px;
+  margin: 0 0 55px 5px;
+}
+
+.image-item {
+  flex: 0 0 auto;
+}
+
+.small-image {
+  height: 95px;
+  width: auto;
+  display: block;
+  opacity: 0.9;
+}
+
+/* buttons */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.skip-btn,
+.profile-btn {
+  border: none;
+  padding: 16px 55px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 20px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.skip-btn {
+  background-color: #F4C6D2;
+  color: #B83556;
+}
+
+.profile-btn {
+  background-color: #FFFFFF;
+  color: #B83556;
+}
+
+.skip-btn:hover,
+.profile-btn:hover {
+  transform: scale(1.07);
+}
+
+/* ---------- right layered drinks ---------- */
+.hero-image-container {
+  position: relative;
+  flex: 0 0 46%;
+  min-width: 460px;
+  z-index: 1;
+>>>>>>> 4fd6f57 (landing page)
 }
 
 .hero-image-container img {
   position: absolute;
+<<<<<<< HEAD
   object-fit: contain;
   filter: drop-shadow(0 16px 18px rgba(80, 10, 30, 0.2));
 }
@@ -199,10 +432,29 @@
   width: min(58%, 340px);
   right: 0;
   bottom: 0;
+=======
+  display: block;
+}
+
+.cola-image {
+  height: 60%;
+  width: auto;
+  left: 4%;
+  bottom: 12%;
+  z-index: 1;
+}
+
+.main-drink {
+  height: 80%;
+  width: auto;
+  right: 3%;
+  bottom: 12%;
+>>>>>>> 4fd6f57 (landing page)
   z-index: 3;
 }
 
 .beans-image {
+<<<<<<< HEAD
   width: min(28%, 140px);
   right: 4%;
   bottom: 8%;
@@ -252,16 +504,82 @@
   padding: 1rem 0 4rem;
   background: transparent;
   color: #4a3d40;
+=======
+  width: 220px;
+  height: auto;
+  right: -5px;
+  bottom: 0;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+/* ============================================
+   Categories + Story share one white background
+   ============================================ */
+.categories {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 90px 5% 70px 5%;
+  background-color: #FFFFFF;
+}
+
+.categories .item {
+  text-align: center;
+}
+
+.item-circle {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: #F4C6D2 url('/assets/images/Ellipse 25.png') center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.category-image {
+  max-width: 55%;
+  max-height: 75%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.category-text {
+  color: #393335;
+  margin: 18px 0 0 0;
+  font-weight: 500;
+  font-size: 22px;
+}
+
+.story {
+  padding: 60px 10% 130px 10%;
+  background-color: #FFFFFF;
+  color: #393335;
+>>>>>>> 4fd6f57 (landing page)
   text-align: center;
 }
 
 .story h2 {
+<<<<<<< HEAD
   margin: 0 0 1rem;
   color: #c44764;
   letter-spacing: 0.08em;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
 }
 
+=======
+  color: #B83556;
+  font-size: 42px;
+  margin: 0 0 30px 0;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* hand-written subheading — matches your design system rule */
+>>>>>>> 4fd6f57 (landing page)
 .story h3 {
   margin: 1.5rem 0 0.75rem;
   color: #7eb0d4;
@@ -270,14 +588,22 @@
   font-weight: 600;
 }
 
+<<<<<<< HEAD
 .story p,
 .story-points li {
   font-size: 1.02rem;
   line-height: 1.7;
+=======
+.story p {
+  font-size: 20px;
+  margin: 0 auto 20px auto;
+  max-width: 1100px;
+>>>>>>> 4fd6f57 (landing page)
 }
 
 .story-points {
   list-style: none;
+<<<<<<< HEAD
   margin: 0;
   padding: 0;
 }
@@ -369,3 +695,173 @@
     min-height: 250px;
   }
 }
+=======
+  padding: 0;
+  margin: 20px 0 40px 0;
+}
+
+.story-points li {
+  margin: 12px 0;
+  font-size: 20px;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer {
+  padding: 60px 5% 30px 5%;
+  background: #81A9C3 url('/assets/images/Footer.png') center / cover no-repeat;
+  text-align: left;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.footer-content > div {
+  flex: 1;
+  min-width: 260px;
+}
+
+.footer-beango {
+  height: 50px;
+  width: auto;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.footer-logo p {
+  margin: 5px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-icons a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.social-icons a:hover {
+  background: #B83556;
+}
+
+.footer-content h4 {
+  color: #B83556;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0 0 15px 0;
+}
+
+.footer-contact p,
+.footer-hours p {
+  margin: 8px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.copyright {
+  margin-top: 50px;
+  font-size: 14px;
+  text-align: center;
+  color: #B83556;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-image-container {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: 60vh;
+  }
+
+  .categories {
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+    padding: 15px 5%;
+  }
+
+  nav {
+    gap: 25px;
+  }
+
+  .hero {
+    min-height: calc(100vh - 150px);
+  }
+
+  .image-container {
+    gap: 40px;
+    margin-left: 0;
+  }
+
+  .small-image {
+    height: 65px;
+  }
+
+  .skip-btn,
+  .profile-btn {
+    padding: 12px 34px;
+    font-size: 17px;
+  }
+
+  .item-circle {
+    width: 170px;
+    height: 170px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-beango {
+    margin: 0 auto 15px auto;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+>>>>>>> 4fd6f57 (landing page)
