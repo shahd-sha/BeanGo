@@ -12,15 +12,17 @@ import { StoreNavbar } from '@layouts';
 })
 export class CatalogPage implements OnInit {
   private readonly productsApi = inject(ProductService);
+  //
   private readonly cart = inject(CartService);
 
   readonly kind = input<Exclude<CatalogKind, 'box'>>('drinks');
   readonly embed = input(false);
-
-  readonly sections = signal<CatalogSection[]>([]);
-  readonly activeSection = signal<string>('');
-  readonly products = signal<Product[]>([]);
-  readonly loading = signal(false);
+  //ajoute au panier les produits émis par les cartes
+//utilise signal() pour créer des états réactifs pour les sections, la section active, les produits et le chargement. Ces signaux permettent de suivre les changements d'état et de mettre à jour l'interface utilisateur en conséquence.
+  readonly sections = signal<CatalogSection[]>([]); //Stocke les sections du catalogue
+  readonly activeSection = signal<string>(''); //Stocke la section sélectionnée
+  readonly products = signal<Product[]>([]); //Stocke les produits à afficher
+  readonly loading = signal(false); //Indique si le chargement est en cours
 
   async ngOnInit(): Promise<void> {
     const sections = CATALOG_SECTIONS[this.kind()];
